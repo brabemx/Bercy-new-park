@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancha de tenis Bercy — Vista 360° · Brabé Studio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #14122b;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    #panorama { width: 100vw; height: 100vh; }
+    .label {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 10;
+      color: #fff;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .label h1 { margin: 0; font-size: 14px; font-weight: 500; text-transform: uppercase; }
+    .label p  { margin: 4px 0 0; font-size: 11px; opacity: 0.8; }
+    .pnlm-panorama-info { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="panorama"></div>
+
+  <div class="label">
+    <h1>Cancha de tenis Bercy — Vista 360°</h1>
+    <p>Brabé Studio · Arrastra para mirar alrededor</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script>
+    // Celulares con límite de textura bajo reciben la versión 4K;
+    // computadoras reciben la imagen completa de 8000 px.
+    function maxTexture() {
+      try {
+        var gl = document.createElement('canvas').getContext('webgl');
+        return gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 4096;
+      } catch (e) { return 4096; }
+    }
+    var imagen = maxTexture() >= 8192 ? 'vista_1.jpg' : 'vista_1_4k.jpg';
+
+    pannellum.viewer('panorama', {
+      type: 'equirectangular',
+      panorama: imagen,
+      autoLoad: true,
+      autoRotate: -2,               // 0 para desactivar el giro
+      autoRotateInactivityDelay: 4000,
+      yaw: 0,                       // dirección inicial
+      pitch: 0,
+      hfov: 100,
+      minHfov: 50,
+      maxHfov: 120,
+      showControls: true,
+      showFullscreenCtrl: true
+    });
+  </script>
+</body>
+</html>
